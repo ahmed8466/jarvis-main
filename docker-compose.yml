@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  jarvis:
+    build: .
+    container_name: jarvis-ai
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - PICOVOICE_ACCESS_KEY=${PICOVOICE_ACCESS_KEY}
+    devices:
+      - /dev/snd:/dev/snd  # Audio device
+      - /dev/video0:/dev/video0  # Camera (optional)
+    volumes:
+      - .:/app
+      - ./screenshots:/app/screenshots
+    stdin_open: true
+    tty: true
+    privileged: true
